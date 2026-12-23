@@ -36,7 +36,14 @@
 
 ## 界面预览
 
-> 可将专辑画廊、沉浸大歌词与 Signal Path 面板截图放入 `docs/screenshots/` 目录进行展示。
+### 专辑画廊与悬浮播控台
+![Sonora 专辑画廊](docs/screenshots/gallery-dark.png)
+
+### Signal Path 信号链路与实时频谱仪
+![Sonora Signal Path](docs/screenshots/signal-path.png)
+
+### 全屏沉浸大歌词视界
+![Sonora 沉浸大歌词视界](docs/screenshots/immersive-lyrics.png)
 
 ---
 

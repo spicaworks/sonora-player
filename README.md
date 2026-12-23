@@ -36,7 +36,14 @@ A lightweight, audiophile-grade local Hi-Res music player built with **Rust + Ta
 
 ## Screenshots
 
-> Add your own gallery, immersive lyrics, and Signal Path captures under `docs/screenshots/` to showcase Sonora in action.
+### Album Gallery & Floating Dock
+![Sonora Album Gallery](docs/screenshots/gallery-dark.png)
+
+### Signal Path & Real-Time Spectrum Analyzer
+![Sonora Signal Path](docs/screenshots/signal-path.png)
+
+### Immersive Lyrics View
+![Sonora Immersive Lyrics](docs/screenshots/immersive-lyrics.png)
 
 ---
 
