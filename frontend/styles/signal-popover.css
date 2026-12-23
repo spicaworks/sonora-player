@@ -1,0 +1,278 @@
+.signal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+}
+
+.signal-pill:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--accent);
+}
+
+.signal-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sig-idle);
+  flex-shrink: 0;
+}
+
+.quality-bit_perfect .signal-dot,
+.dot-bit_perfect {
+  background: var(--sig-bit-perfect);
+}
+
+.quality-high_res .signal-dot,
+.dot-high_res {
+  background: var(--sig-high-res);
+}
+
+.quality-processed .signal-dot,
+.dot-processed {
+  background: var(--sig-processed);
+}
+
+.quality-shared .signal-dot,
+.dot-shared {
+  background: var(--sig-shared);
+}
+
+/* 精密声学仪器信号链路弹出层 */
+.signal-popover {
+  position: fixed;
+  right: 24px;
+  bottom: calc(var(--dock-height) + 14px);
+  width: 432px;
+  z-index: 60;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-glass);
+  backdrop-filter: blur(32px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.popover-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popover-title-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.popover-title {
+  font-size: var(--text-body);
+  font-weight: 650;
+}
+
+.popover-tabs {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.pop-tab {
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+.pop-tab.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.viz-stage {
+  position: relative;
+  width: 100%;
+  height: 118px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+html[data-theme="light"] .viz-stage {
+  background: rgba(15, 23, 42, 0.045);
+}
+
+.viz-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.viz-clip-lamp {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: rgba(128, 128, 128, 0.14);
+}
+.viz-clip-lamp.clipped {
+  color: #ffffff;
+  background: var(--sig-clip);
+}
+
+/* 阶梯信号链路（无多余套娃边框） */
+.signal-stages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 2px;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.signal-stage-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.signal-stage-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 15px;
+  bottom: -11px;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.stage-dot {
+  margin-top: 5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stage-body {
+  min-width: 0;
+}
+.stage-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.stage-detail {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+/* 输出控制 */
+.popover-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.control-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.device-select {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+}
+
+.control-row-split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.segmented-control {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.seg-btn {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+.seg-btn.active {
+  background: var(--text-primary);
+  color: var(--bg-base);
+}
+
+.lock-toggle-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+.lock-toggle-pill.active {
+  color: var(--sig-bit-perfect);
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.12);
+}

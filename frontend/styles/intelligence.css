@@ -1,0 +1,351 @@
+/* 私人 AI DJ 与 Spotify 联动：声学编辑台开放式布局（无嵌套卡片、无冗余装饰标签） */
+.intel-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1060px;
+}
+
+.intel-header {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.intel-header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.intel-headline {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  max-width: 720px;
+}
+
+.intel-lead {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  max-width: 65ch;
+  margin-top: 8px;
+}
+
+/* 一体式连接氛围分段切换条 */
+.vibe-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-self: flex-start;
+  padding: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  gap: 2px;
+}
+
+.vibe-seg-btn {
+  padding: 7px 14px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.vibe-seg-btn:hover {
+  color: var(--text-primary);
+}
+
+.vibe-seg-btn.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.intel-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.intel-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.intel-btn-group .btn-subtle,
+.intel-section .btn-subtle {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* 独立开关控件（非按钮簇） */
+.switch-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-secondary);
+  user-select: none;
+}
+
+.switch-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background-color 160ms var(--ease-out);
+  flex-shrink: 0;
+}
+
+.switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  transition: transform 160ms var(--ease-out);
+}
+
+.switch-control[aria-checked="true"] {
+  color: var(--text-primary);
+}
+
+.switch-control[aria-checked="true"] .switch-track {
+  background: var(--accent);
+}
+
+.switch-control[aria-checked="true"] .switch-track::after {
+  transform: translateX(14px);
+}
+
+.intel-meta-text {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+/* DJ 导赏编辑引言（无边框盒，仅左侧赤铜竖线） */
+.dj-editorial-note {
+  padding: 4px 0 4px 18px;
+  border-left: 2px solid var(--accent);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--text-primary);
+  max-width: 65ch;
+}
+
+.dj-editorial-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+/* DJ 曲目列表（干净分割线行，无装饰胶囊） */
+.dj-track-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.dj-track-row {
+  display: grid;
+  grid-template-columns: 48px 1fr auto auto;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.dj-track-fav {
+  width: 30px;
+  height: 30px;
+  opacity: 0.45;
+}
+
+.dj-track-row:hover .dj-track-fav,
+.dj-track-fav.favorited {
+  opacity: 1;
+}
+
+.dj-track-row:hover {
+  background: var(--bg-surface);
+}
+
+.dj-track-row.playing {
+  background: var(--accent-soft);
+}
+
+.dj-track-row.playing .dj-track-title {
+  color: var(--accent);
+}
+
+.dj-track-cover {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+
+.dj-track-title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dj-track-sub {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dj-track-right {
+  text-align: right;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.dj-track-right-sub {
+  color: var(--text-muted);
+}
+
+/* 开放式双栏配置区（1px 分割线，无卡片套娃） */
+.intel-split-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.intel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.intel-section h2 {
+  font-size: var(--text-heading);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.intel-section p {
+  font-size: var(--text-body);
+  color: var(--text-secondary);
+  max-width: 60ch;
+}
+
+.intel-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  outline: none;
+  transition: border-color 150ms var(--ease-out);
+}
+
+.intel-input:focus {
+  border-color: var(--accent);
+}
+
+.intel-code-line {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  user-select: text;
+}
+
+/* 三态智能随机徽标 */
+.ctrl-btn-sm.smart-active {
+  color: var(--sig-bit-perfect);
+}
+
+.smart-badge {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 800;
+  top: 0;
+  right: 0;
+  color: var(--sig-bit-perfect);
+}
+
+/* Spotify 歌单列表与无损匹配报告 */
+.spotify-playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px 24px;
+}
+
+.spotify-pl-row {
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.match-report-section {
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.match-list-scroll {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.match-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--text-sm);
+}

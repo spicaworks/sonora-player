@@ -1,0 +1,30 @@
+# 本地打包与备份二进制
+/Sonora.exe
+/Sonora.exe.bak
+/*.exe
+/*.bak
+/启动 Sonora.bat
+
+# 本地试音轨与运行期数据
+/sample_test_tracks/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite*
+*.log
+
+# 构建产物与依赖
+src-tauri/target/
+src-tauri/gen/
+frontend/node_modules/
+dist/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 操作系统杂项
+.DS_Store
+Thumbs.db
+desktop.ini

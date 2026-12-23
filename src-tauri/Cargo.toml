@@ -1,0 +1,65 @@
+[package]
+name = "sonora-player"
+version = "0.1.0"
+description = "Sonora — 极致纯音高解析本地音乐播放器"
+authors = ["Sonora"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+symphonia = { version = "0.5", features = ["all"] }
+lofty = "0.22"
+rusqlite = { version = "0.32", features = ["bundled"] }
+rubato = "0.16"
+rustfft = "6"
+crossbeam-channel = "0.5"
+parking_lot = "0.12"
+walkdir = "2"
+encoding_rs = "0.8"
+chardetng = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp"] }
+sha2 = "0.10"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+directories = "5"
+reqwest = { version = "0.12", default-features = false, features = ["native-tls", "json"] }
+base64 = "0.22"
+url = "2"
+chrono = "0.4"
+windows-core = "0.58"
+windows = { version = "0.58", features = [
+    "implement",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_Media_KernelStreaming",
+    "Win32_Media_Multimedia",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Devices_FunctionDiscovery",
+    "Win32_System_WinRT",
+    "Win32_System_WinRT_Media",
+    "Media",
+    "Storage",
+    "Storage_Streams",
+    "Foundation"
+] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 16
+opt-level = 3
+strip = false
